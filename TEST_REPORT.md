@@ -1,21 +1,33 @@
 # LinguaPlay — Verification Report
 
-## Current baseline (reviewed 2026-12-29)
+## Current verification (2026-12-29)
 - Repository: https://github.com/SMH-AI-Dev/LinguaPlay
 - Default branch: `main`
+- Product scope: independent language-learning app.
 - Android application ID: `com.smh.linguaplay`.
-- Latest inspected successful full CI run: [LinguaPlay CI #46157792549](https://github.com/SMH-AI-Dev/LinguaPlay/actions/runs/46157792549), completed 2026-11-28.
-- Its job steps reported successful dependency installation, web build, language catalog audit, Capacitor Android generation/sync, Android version setup, debug/release APK and AAB build, and disposable signature verification.
-- A later Dependabot-triggered CI run [#50042035778](https://github.com/SMH-AI-Dev/LinguaPlay/actions/runs/50042035778) failed at dependency installation; Android build steps were skipped. This is not evidence of an Android build failure.
-- No GitHub Release was present when reviewed on 2026-12-29.
+- Workflow run: [LinguaPlay CI #52533178143](https://github.com/SMH-AI-Dev/LinguaPlay/actions/runs/52533178143).
+- Commit tested: `1301af3772ced53c5d0c50ac7f250bc7b08ff508`.
+- Overall job conclusion: **success**.
+- Dependency installation, web build, language catalog audit, and Android preparation: passed.
+- Debug APK, disposable-CI-signed release APK, and AAB build: passed.
+- Disposable release APK signature verification: passed.
+- AAB signature verification: passed.
+- Artifact uploaded: [linguaplay-android-ci-test](https://github.com/SMH-AI-Dev/LinguaPlay/actions/runs/52533178143/artifacts/18149334448) (10,035,589 bytes; expires 2027-01-12).
+- Artifact SHA-256: `52506468f2d9fec0485d64aad683640f0c5bb6fb7ca1042d06786b3abd72d1e9`.
 
-## Current change verification
-- CI artifact publication is being added so APK/AAB outputs can be inspected after each successful run.
-- Status: pending a fresh workflow run for the current commit.
-- Production release status: not verified; do not mark complete until all four dedicated LinguaPlay signing secrets are configured and a tag-triggered release succeeds with the stable certificate.
+## Signing and release status
+- The successful CI run used a disposable test signing key generated inside GitHub Actions.
+- This certificate is **not** the permanent LinguaPlay signing identity and must not be used for public distribution.
+- The user has confirmed that the permanent local signing keys and corresponding GitHub Actions secrets are not present.
+- Permanent signing setup is therefore pending. The repository script `scripts/create-two-android-signing-keys.ps1` creates separate local keys for KlassYar and LinguaPlay; it must be run locally by the user.
+- Do not create a public production release until the dedicated LinguaPlay keystore and all four matching GitHub secrets are configured and verified.
 
-## Required evidence before completion
-- Fresh CI run URL and successful conclusion.
-- Artifact links for debug APK, CI-signed APK, and AAB (CI signature is test-only).
-- Successful language catalog audit and verified Android package/version metadata.
-- For production: GitHub Release URL and certificate SHA-256 fingerprint matching the dedicated LinguaPlay keystore.
+## Required evidence before production completion
+- Four dedicated LinguaPlay secrets configured:
+  - `LINGUAPLAY_ANDROID_KEYSTORE_BASE64`
+  - `LINGUAPLAY_ANDROID_STORE_PASSWORD`
+  - `LINGUAPLAY_ANDROID_KEY_ALIAS`
+  - `LINGUAPLAY_ANDROID_KEY_PASSWORD`
+- Production build signed with the permanent key.
+- Verified package ID, versionName, versionCode, APK certificate SHA-256, and AAB signature.
+- Successful production workflow and GitHub Release URL.
